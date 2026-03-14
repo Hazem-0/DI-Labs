@@ -1,14 +1,14 @@
 package com.example.products_app
 
 import android.app.Application
-import com.example.products_app.servicelocator.ServiceLocator
+import com.example.products_app.servicelocator.AppContainer
 
 class ProductApplication :  Application(){
-    lateinit var serviceLocator: ServiceLocator
+    lateinit var appContainer: AppContainer
 
     override fun onCreate() {
         super.onCreate()
-        serviceLocator = ServiceLocator(this)
+        appContainer = AppContainer(this)
 
     }
 

@@ -8,14 +8,10 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.products_app.data.model.Product
 import com.example.di_starterapplication.data.repository.ProductsRepository
-import com.example.products_app.servicelocator.ServiceLocator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-class AllProductsViewModel(private val serviceLocator: ServiceLocator): ViewModel() {
-
-    val repository = serviceLocator.provideProductRepository()
-
+class AllProductsViewModel(private val repository: ProductsRepository): ViewModel() {
     private val mutableMessage : MutableLiveData<String?> = MutableLiveData("")
     val message : LiveData<String?> = mutableMessage
 
@@ -61,8 +57,8 @@ class AllProductsViewModel(private val serviceLocator: ServiceLocator): ViewMode
     }
 
 }
-class AllProductFactory(private val serviceLocator: ServiceLocator): ViewModelProvider.Factory{
+class AllProductFactory(private val repository: ProductsRepository): ViewModelProvider.Factory{
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return AllProductsViewModel(serviceLocator) as T
+        return AllProductsViewModel(repository) as T
     }
 }

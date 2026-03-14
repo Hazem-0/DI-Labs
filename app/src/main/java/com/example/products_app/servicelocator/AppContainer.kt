@@ -10,7 +10,7 @@ import com.example.products_app.data.remote.ProductsRemoteDataSourceImpl
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
-class ServiceLocator ( private  val application: Application){
+class AppContainer (private  val application: Application){
 
     private val retrofit : Retrofit by lazy{
         Retrofit.Builder()
@@ -19,27 +19,21 @@ class ServiceLocator ( private  val application: Application){
             .build()
     }
 
-    fun provideProductDao(): ProductsDao {
-        return ProductsDataBase.getInstance(application).getProductsDao()
+    private val productService: ProductService by lazy {
+        retrofit.create(ProductService::class.java)
+    }
+    private val dao: ProductsDao by lazy {
+        ProductsDataBase.getInstance(application).getProductsDao()
+    }
+    private val localDataSource: ProductsLocalDataSource by lazy {
+        ProductsLocalDataSource(dao)
+    }
+    private val remoteDataSource: ProductsRemoteDataSourceImpl by lazy {
+        ProductsRemoteDataSourceImpl(productService)
+    }
+     val repository: ProductsRepositoryImpl by lazy {
+        ProductsRepositoryImpl.getInstance(remoteDataSource, localDataSource)
     }
 
-    fun provideProductService(): ProductService {
-        return retrofit.create(ProductService::class.java)
-    }
 
-    fun provideProductLocalDataSource(): ProductsLocalDataSource {
-        return ProductsLocalDataSource(provideProductDao())
-    }
-
-    fun provideProductRemoteDataSource(): ProductsRemoteDataSourceImpl {
-
-        return ProductsRemoteDataSourceImpl(this)
-    }
-
-    fun provideProductRepository(): ProductsRepositoryImpl {
-        return ProductsRepositoryImpl.getInstance(
-            provideProductRemoteDataSource(),
-            provideProductLocalDataSource()
-        )
-    }
 }
