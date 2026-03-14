@@ -5,8 +5,8 @@ import com.example.products_app.data.model.Product
 import com.example.products_app.data.remote.RemoteDataSource
 
 class ProductsRepositoryImpl private constructor(
-    private val remoteDataSource: RemoteDataSource, // Injected directly
-    private val localDataSource: LocalDataSource    // Injected directly
+    private val remoteDataSource: RemoteDataSource,
+    private val localDataSource: LocalDataSource
 ): ProductsRepository {
 
     override suspend fun getAllProducts(isOnline: Boolean): List<Product>? {
