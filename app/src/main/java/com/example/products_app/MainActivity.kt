@@ -21,6 +21,7 @@ import com.example.products_app.all.AllProductsScreen
 import com.example.products_app.fav.FavProductsActivity
 import com.example.products_app.fav.FavProductsScreen
 import com.example.products_app.ui.theme.ProductsAppTheme
+import dagger.hilt.android.AndroidEntryPoint
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

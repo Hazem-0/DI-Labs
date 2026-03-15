@@ -1,15 +1,7 @@
 package com.example.products_app
 
 import android.app.Application
-import com.example.products_app.servicelocator.AppContainer
+import dagger.hilt.android.HiltAndroidApp
 
-class ProductApplication :  Application(){
-    lateinit var appContainer: AppContainer
-
-    override fun onCreate() {
-        super.onCreate()
-        appContainer = AppContainer(this)
-
-    }
-
-}
+@HiltAndroidApp
+class ProductApplication :  Application()

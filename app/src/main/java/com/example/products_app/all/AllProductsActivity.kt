@@ -4,15 +4,18 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.products_app.ProductApplication
+import dagger.hilt.android.AndroidEntryPoint
+
+@AndroidEntryPoint
 
 class AllProductsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
 
-            val appContiner =(application as ProductApplication).appContainer
-            val viewModel = ViewModelProvider(this, AllProductFactory(appContiner.repository))[AllProductsViewModel::class.java]
+            val viewModel = viewModel<AllProductsViewModel>()
 
             AllProductsScreen(viewModel)
         }

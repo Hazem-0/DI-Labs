@@ -8,11 +8,13 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.di_starterapplication.data.repository.ProductsRepository
 import com.example.products_app.data.model.Product
-import com.example.products_app.servicelocator.AppContainer
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class FavProductsViewModel (private val repository : ProductsRepository ): ViewModel() {
+@HiltViewModel
+class FavProductsViewModel @Inject constructor (private val repository : ProductsRepository ): ViewModel() {
 
     private val mutableMessage : MutableLiveData<String?> = MutableLiveData()
     val message : LiveData<String?> = mutableMessage
@@ -58,8 +60,3 @@ class FavProductsViewModel (private val repository : ProductsRepository ): ViewM
     }
 }
 
-class FavProductFactory(private val repository : ProductsRepository): ViewModelProvider.Factory{
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return FavProductsViewModel(repository) as T
-    }
-}
