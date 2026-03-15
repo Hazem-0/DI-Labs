@@ -7,15 +7,17 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.products_app.ProductApplication
 import dagger.hilt.android.AndroidEntryPoint
+import org.koin.androidx.compose.koinViewModel
 
-@AndroidEntryPoint
+
 
 class AllProductsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
 
-            val viewModel = viewModel<AllProductsViewModel>()
+
+            val viewModel: AllProductsViewModel = koinViewModel()
 
             AllProductsScreen(viewModel)
         }

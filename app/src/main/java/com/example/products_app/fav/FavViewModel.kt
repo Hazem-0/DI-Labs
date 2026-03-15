@@ -13,7 +13,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-@HiltViewModel
 class FavProductsViewModel @Inject constructor (private val repository : ProductsRepository ): ViewModel() {
 
     private val mutableMessage : MutableLiveData<String?> = MutableLiveData()
@@ -40,7 +39,6 @@ class FavProductsViewModel @Inject constructor (private val repository : Product
             }
         }
     }
-
 
 
     fun removeProduct(product: Product?){

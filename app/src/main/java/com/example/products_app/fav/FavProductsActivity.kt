@@ -7,15 +7,14 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.products_app.ProductApplication
 import dagger.hilt.android.AndroidEntryPoint
+import org.koin.androidx.compose.koinViewModel
 
-@AndroidEntryPoint
 class FavProductsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-       // enableEdgeToEdge()
         setContent {
 
-            val viewModel = viewModel<FavProductsViewModel>()
+            val viewModel: FavProductsViewModel = koinViewModel()
             FavProductsScreen(viewModel)
         }
     }
